@@ -152,7 +152,7 @@ A new pending \emph{Respond now} cue can produce an opt-in desktop notification 
 \end{figure}
 
 \subsection{Show the evidence and return control}
-An actionable question opens with the request and an editable draft. For a decision that depends on a condition, the editor looks for a sentence in the cited speech containing wording such as \emph{only after} or \emph{unless} and uses its overlap with the request and draft to select a relevant excerpt. It can put that sentence directly below the draft, where the participant can compare the two while editing. The complete cited excerpts remain available for reading the surrounding wording.
+An actionable question opens with the request and an editable draft. The browser splits the cited speech into sentences and filters for conditional wording such as \emph{only after} or \emph{unless}. It ranks the candidates by word overlap with the question and suggested draft. When a match is found, the browser displays the original sentence below the editable draft without another model request. The complete cited excerpts remain available for checking the surrounding exchange.
 
 Participants can use the draft, ask for clarification, write their own reply, or defer the question. Following Norman's account of feedback and conceptual models, the interface distinguishes what has happened to the draft from what has happened in the meeting \cite{norman}. Confirmation records the accepted text. After a successful copy, the interface acknowledges that the text reached the clipboard and shows that sending is still pending. The participant can then respond in the meeting client and record that action separately. On returning, the participant can tell whether they still need to act or have already logged the reply.
 
@@ -225,7 +225,7 @@ Chandler and Sweller's split-attention experiments showed that separating mutual
 \end{figure}
 
 \subsection{Engineering checks}
-The software evaluation passed 132 Node tests and five Edge test suites. Browser checks covered the full reply flow, session controls, automatic analysis, notification behavior, and workspace recovery. For example, the reply test checked that an edited draft reaches the clipboard, and the recovery tests checked that reopening a saved meeting preserves the transcript and reply state. These checks establish that the revised actions and state transitions work under the test conditions.
+The final implementation passed all 141 Node tests in a local regression run with loopback services and mocked provider responses. The suite covered analysis scheduling, source validation, transcript import, local reply state, and session recovery. Earlier integration checks passed five Edge suites covering the reply workflow, session lifecycle, analysis controls, notifications, and workspace recovery. The browser checks included copying the edited reply and reopening a saved transcript with its reply state.
 
 We tested the same fictional meeting three times with DeepSeek to check earlier-source retrieval and response language. The first run found and cited the earlier budget constraint, and its answer used the wrong language. We made the output language explicit in the prompt and made the examples consistent with the instructions. The subsequent English and Chinese runs both met the language, citation, and editable-draft criteria.
 
