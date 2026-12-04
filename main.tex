@@ -1,0 +1,248 @@
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{booktabs,tabularx}
+\settopmatter{printacmref=false,printccs=false,printfolios=true}
+\setcopyright{none}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\title[Meeting Cue]{Meeting Cue: Partial Participation in Remote Meetings}
+\author{Chi Kit Wong}
+\author{Haodong Xu}
+\author{Sida Zhang}
+\renewcommand{\shortauthors}{Wong, Xu, and Zhang}
+
+\begin{abstract}
+Remote collaborators sometimes continue another task while a meeting is underway. When a decision depends on them, they need a timely cue and enough context to respond. Building on ProxyMe's research on partial participation, we developed Meeting Cue, a browser companion that prioritizes requests by role and provides cited speech and an editable reply. An early questionnaire with seven human responses identified when immediate alerts were preferred. A scenario-based questionnaire on the prototype yielded 29 valid model responses and surfaced possible confusion about whether meeting input had arrived and whether copied text had been sent. A recorded-workflow review and internal trials informed later changes. A spreadsheet trial prompted a side-by-side layout and category-specific sounds. One team member completed two ten-minute map-task rounds, answering nine of eleven attempted items correctly in the first and all twelve in the second. A reply copied in the second round reversed a printing condition, motivating the display of the relevant quote beside the draft. The project thus examines when to return to the meeting and how to verify a reply before responding.
+\end{abstract}
+\keywords{remote meetings, partial participation, formative study, attention, transcript provenance, human--AI interaction}
+\maketitle
+
+\section{Introduction}
+A project team shares its slides while Alex is working through a map exercise. The update can wait. A moment later, the team needs to reserve a room and asks Alex to choose between 10:20 and 10:40. Alex is busy until 10:25. The task now is to return in time, recover the options, and make a commitment consistent with availability. Meeting Cue was built for that transition.
+
+The project began with Bai, Png, and Velloso's \emph{Enabling Partial Participation in Remote Meetings} \cite{proxyme}. Their ProxyMe system sent meeting updates and passed questions back to the participant. In their study, 24 participants followed simulated meetings on a phone while working on a primary task. The study paired update frequency with detail and compared selecting a generated reply with typing one. The authors found that participants valued different balances of awareness, attention switching, and control. Meeting Cue takes the point of return as its design problem: when should a request interrupt someone working on the same computer, and what information should be visible when they decide how to reply?
+
+MeetScript illustrates how an interactive transcript can become a participation channel \cite{meetscript}. Meeting Cue applies transcript access to a narrower task in remote project teams: recovering the conditions behind a request that depends on a particular person's role, facts, or availability. 
+
+\section{Formative Study}
+\subsection{Round 1: Survey alert and response preferences}
+The bilingual broad survey yielded seven human responses. The analysis uses item-level counts and three open comments. Q2 asked about scheduling conflicts in the previous six months: two respondents answered sometimes, one rarely, and four never. Q3 asked how respondents handled a conflict: five selected reviewing a recording or notes. In Q4, all seven selected both missing relevant information and missing a decision that needed their input. A companion interview guide was prepared for follow-up, with prompts about what would make someone rejoin the secondary meeting immediately and how frequent switching affects their primary task.
+
+Q5 asked: \textquotedblleft{}Suppose you are focused on a primary task while AI monitors a secondary remote meeting. When should the system alert you about each event?\textquotedblright{} Table~\ref{tab:survey} shows every event. Six selected immediate notification for a direct mention, and six did so for a request for a decision or opinion. One did so for a routine progress update. In the prototype we examined when a mention was informational and when a role-specific decision required a reply even without a name.
+
+\begin{table}[htbp]
+\caption{Broad survey Q5. Preferred alert timing by event (counts, seven responses per row).}
+\label{tab:survey}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{@{}Yrrrr@{}}
+\toprule
+Event & Now & Batch & After & None \\
+\midrule
+Direct mention & 6 & 0 & 1 & 0 \\
+My decision or opinion & 6 & 1 & 0 & 0 \\
+New task assigned to me & 3 & 2 & 2 & 0 \\
+Change affecting my responsibilities & 4 & 3 & 0 & 0 \\
+Deadline or schedule change & 2 & 1 & 4 & 0 \\
+Substantial topic change & 2 & 3 & 2 & 0 \\
+General progress update & 1 & 2 & 4 & 0 \\
+Casual or low-priority discussion & 1 & 0 & 5 & 1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Q9 asked: \textquotedblleft{}When the meeting truly needs your input, which method would you prefer? Choose one per scenario.\textquotedblright{} In Table~\ref{tab:survey-reply}, three chose AI options and three chose typing for simple confirmations. Four chose to rejoin for complex issues. That shift informed the decision to provide an editable draft while leaving the way to respond with the participant.
+
+\begin{table}[htbp]
+\caption{Broad survey Q9. Preferred response method by scenario (counts, seven responses per row).}
+\label{tab:survey-reply}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{@{}Yrrrr@{}}
+\toprule
+Scenario & Alert only & AI options & Type & Join \\
+\midrule
+Confirm a simple fact & 1 & 3 & 3 & 0 \\
+Choose among clear options & 1 & 3 & 2 & 1 \\
+Explain an opinion or reasons & 1 & 0 & 3 & 3 \\
+Discuss a complex or sensitive issue & 1 & 0 & 2 & 4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We reviewed the survey's three open comments alongside 14 excerpts from eight public accounts. One comment requested a brief recap, why the participant was needed, and the question to answer. Other accounts described checking a term against a recording, repeating a missed request, or catching up adequately from notes. This suggested providing the source when the cue appears and keeping routine information available for later. Separately, 26 model-generated scenario responses broadened the set of design examples.
+
+\subsection{Round 2: Use a prototype questionnaire and workflow review}
+The timed-dialogue prototype offered preset replies. We gave ten model configurations the same written description and eight questions covering three situations: a parallel task with a pending decision, a meeting where only the outcome matters, and a discussion that requires continuous participation. Of 30 planned runs, 29 yielded valid questionnaire responses. We checked proposed risks against the described behavior and used them to identify cases for design review (Table~\ref{tab:prototype-questions}).
+
+\begin{table}[htbp]
+\caption{Selected prototype questionnaire prompts and findings from model responses.}
+\label{tab:prototype-questions}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{@{}YY@{}}
+\toprule
+Question (translated from Chinese) & Finding and design response \\
+\midrule
+Q2. In each of the three scenarios, why would you use or decline the assistant? What remains uncertain? &
+The answers identified a parallel task with a specific request as the clearest fit. The design focused on occasional contributions. \\
+\addlinespace
+Q3. From receiving a request to the other person receiving the reply, which step might cause confusion, an omission, or an error? Cite the relevant feature. &
+Copying could be mistaken for sending. The reply retains a pending-send status after copying. \\
+\addlinespace
+Q7. List up to three priorities. For each, identify the relevant feature, triggering condition, and proposed change. &
+Silence was ambiguous, and an unclear \emph{you} could be taken as naming the participant. We exposed reception state and prompted clarification when the recipient was uncertain. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A subsequent recorded-workflow review yielded 32 valid model evaluations across 11 configurations. Of these, 27 supported selective alerts, 16 supported the context for replying, and 12 supported reply controls. The last two dimensions drew 16 and 20 mixed evaluations. These responses guided the choice of cases for replay, including missing constraints and unclear reply status.
+
+The team replayed a case in which a locally confirmed reply was carried into the next summary as if the participant had already shared it. All three repetitions of the original workflow showed this problem. We kept unsent drafts in the local reply workflow and passed the participant's sending declaration to later analysis as a separate action. The revised system preserved the unsent status in two completed retests. A third response was rejected for invalid source IDs. This matters when a participant returns after copying a draft. The history can show the last action they took, while the summary can still show that the discussion is waiting for their input.
+
+\subsection{Round 3: Fit the assistant around another task}
+A December internal trial paired an Excel purchase-checking task with a scripted planning meeting. Five utterances yielded four cues, of which one called for a reply and three were informational. The team-member tester reported repeatedly looking back at the assistant and difficulty arranging the spreadsheet, conference and assistant windows. An ambiguous citation error, uncertainty about when the trial would end, and difficulty interpreting brief progress summaries also appeared in the debrief.
+
+In Czerwinski et al.'s diary study, participants rated returning to an interrupted task as harder than switching to other tasks \cite{czerwinski}. Our spreadsheet tester had to look away repeatedly to see whether the assistant needed attention. The sidebar keeps the spreadsheet in view while the participant handles a request, preserving visual cues about where they left off. An urgent-only sound setting lets the participant leave routine updates for later. When the assistant is in the background, a desktop notification opens the corresponding question directly. These choices address both the frequency of switching away and the work needed to pick up the primary task again.
+
+We also changed what happens when something goes wrong or the task ends. If a new batch fails citation validation, the interface explains that the affected suggestions are unavailable and offers a retry while preserving the original speech and earlier cards. The study view shows time remaining and ends the session automatically. In a separate 120-second scripted check with another window in the foreground, the server stopped on time and retained all five utterances and four cues.
+
+\begin{table*}[t!]
+\caption{User problems, system changes, and their design rationale.}
+\label{tab:design-rationale}
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.28\textwidth}YY@{}}
+\toprule
+Observed problem & System response & Design rationale \\
+\midrule
+Interruption for a low-priority update. The highest demand for immediate alerts was for a direct mention or decision (Table~\ref{tab:survey}). &
+Use role and unresolved requests to prioritize cues. Let users hear only urgent cues and leave routine updates available to check later. &
+\textbf{Task switching.} Keep routine information retrievable and reserve interruptions for decisions that need input. \\
+\addlinespace
+Losing one's place while checking a meeting. The spreadsheet tester repeatedly looked back at the assistant and struggled to arrange three windows. &
+Keep the working task visible alongside pending requests. Use distinct sounds to indicate cue categories and let desktop notifications open the relevant request. &
+\textbf{Signifiers.} The sound signals whether a look is needed, and the notification gives a direct route to the action. \\
+\addlinespace
+Copying a reply with the condition reversed. The map tester left the source closed and copied a reply that put printing before sign-off (Section~\ref{sec:printing}). &
+Show the relevant cited condition beside the editable draft and keep the surrounding exchange available on demand. &
+\textbf{Split attention.} Put the two statements together so checking the order of events takes less searching and remembering. \\
+\addlinespace
+An unfinished reply appearing as communicated. Three replays carried a locally confirmed draft into the next summary as though it had been shared. &
+Show confirmation, copying, and user-reported sending as distinct states. Pass the user's sending declaration separately into later analysis. &
+\textbf{Conceptual model and feedback.} Make the distinction between preparing a reply and delivering it in the meeting apparent in the system state. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{System Design and Implementation}
+Table~\ref{tab:design-rationale} summarizes the design responses to interruptions, missed constraints, and ambiguous reply status.
+\subsection{Receive the meeting and select a cue}
+The current product is a local Node.js service and web workspace that runs alongside the conferencing client. It can ingest pasted text, browser-dependent speech input, or scripted replay. The participant enters their name, responsibilities and working constraints. DeepSeek analyzes received utterances with the selected personal context and produces a category, question, source identifiers and, when a reply is requested, a draft. The application distinguishes \emph{Respond now}, \emph{Later}, and \emph{For awareness}. It validates output structure and references, preserves the original transcript on rejection, and can make one corrective request for missing drafts or invalid citations. Automatic analysis is scheduled by the local server and shared across windows. It uses a four-second quiet interval and a twelve-second maximum wait for incoming text in the integrated implementation.
+
+A new pending \emph{Respond now} cue can produce an opt-in desktop notification when the assistant is in the background. The desktop notification uses generic wording and opens the associated question. The app also supports distinct sounds for all three categories, with all, urgent-only, and silent settings. A participant can switch between full and side-by-side layouts while looking at the question. The study page and the assistant run as separate views, so a task can stay open while a cue is handled (Figure~\ref{fig:workspace}). Browser audio capture depends on the selected source, browser and permissions. A configured provider receives the meeting text and role context needed for analysis.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{workspace.png}
+\caption{The map exercise and Meeting Cue sidebar during the map task. The participant can keep the current map question open while checking a cue.}
+\Description{The map lesson sits on the left and a narrow Meeting Cue sidebar on the right.}
+\label{fig:workspace}
+\end{figure}
+
+\subsection{Show the evidence and return control}
+An actionable question opens with the request and an editable draft. For a decision that depends on a condition, the editor looks for a sentence in the cited speech containing wording such as \emph{only after} or \emph{unless} and uses its overlap with the request and draft to select a relevant excerpt. It can put that sentence directly below the draft, where the participant can compare the two while editing. The complete cited excerpts remain available for reading the surrounding wording.
+
+Participants can use the draft, ask for clarification, write their own reply, or defer the question. Following Norman's account of feedback and conceptual models, the interface distinguishes what has happened to the draft from what has happened in the meeting \cite{norman}. Confirmation records the accepted text. After a successful copy, the interface acknowledges that the text reached the clipboard and shows that sending is still pending. The participant can then respond in the meeting client and record that action separately. On returning, the participant can tell whether they still need to act or have already logged the reply.
+
+A request can depend on a condition stated earlier in the meeting. The analysis can therefore include up to eight older, complete excerpts within a fixed text budget. The history shows which excerpts were included and how many earlier records were omitted. Candidate deadlines are checked against the wording in the cited speech. The participant can open the surrounding exchange to see whether another speaker later changed the deadline. To keep original wording intact, transcript import validates the whole input batch and preserves times and prose headings. A saved session contains the transcript, suggestions, and drafts included at save time. It opens in a stopped state so the participant can choose when to resume.
+
+\section{Evaluation Protocol}
+\subsection{Completed exercises}
+The completed evaluation used three complementary forms of evidence. The spreadsheet trial captured early usability friction in one internal session. The map trial then put the participant's main task and meeting decisions on the same timeline. One team member completed two ten-minute rounds. Both rounds used the same 14 scripted meeting utterances and different map forms. The task offered 12 core questions per form plus separate practice items. Summary measures include attempts, correct answers, confirmation of urgent cards, time from card creation to confirmation, and fidelity of copied text to the retained draft. The debrief provides the tester's account of checking the sidebar, hearing the sounds, and opening sources. We analyze aggregate event and task summaries and the tester's debrief.
+
+The third form was software verification. Scripted or injected responses made it possible to repeat routing, source navigation, clipboard, notification, and state transitions. Limited real-provider checks used fictional speech to probe language, retrieval, and attribution. These checks identify where an interaction or model output breaks. The internal trials show what happened when a person handled that interaction during another task.
+
+\subsection{Planned comparison}
+The planned alert-policy study uses a within-participant comparison with a fixed response interface. Two matched meeting scripts and task forms would be assigned in counterbalanced order, after a separate practice phase. A complementary study would hold the alert policy and flawed draft constant and vary where the quote appears. Table~\ref{tab:planned} shows how each comparison follows from a problem observed in the formative work.
+
+For the alert-policy study, the denominator is all opportunities marked in advance as genuinely requiring that person's input. Two reviewers would judge the meeting facts, usefulness for advancing the decision, and the response window independently before reconciling disagreements. Missed, late, and incorrect replies remain in the denominator. Observable task activity or agreed screen review can time the return.
+
+\begin{table}[htbp]
+\caption{Planned comparisons and the outcomes that answer each question.}
+\label{tab:planned}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{@{}YY@{}}
+\toprule
+Comparison & Outcome measures \\
+\midrule
+Periodic updates plus directed-question alerts vs.\ immediate cues for unresolved decisions requiring the participant &
+Timely, valid contributions per eligible opportunity. Also record task correctness, interruptions, and time to resume. \\
+\addlinespace
+Quote on demand vs.\ decisive quote visible beside the same flawed draft &
+Whether the participant identifies the condition and corrects the reply before copying. Also record time to resume. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Experiments and Data Analysis}
+\subsection{The two map-task rounds}
+Table~\ref{tab:map} presents the observed results. In the first round the tester attempted eleven core items and answered nine correctly, so two answers were wrong and one item was left blank. In the second, all twelve core items were correct. There were also eighteen correct extra practice answers in the second round. Those items belong to a separate practice set. The reported median from card creation to confirmation fell from 41.8 to 24.7 seconds. The tester confirmed every urgent card in both rounds, with three urgent cards in the first and four in the second. Some cards referred to the same decision, so the counts describe card handling.
+
+\begin{table}[htbp]
+\caption{Map-task results for one team member across two ten-minute rounds.}
+\label{tab:map}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{@{}Yrr@{}}
+\toprule
+Measure & Round 1 & Round 2 \\
+\midrule
+Core items attempted & 11/12 & 12/12 \\
+Correct among attempted & 9/11 & 12/12 \\
+Urgent cards confirmed & 3/3 & 4/4 \\
+Median to confirmation & 41.8 s & 24.7 s \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The tester described frequently checking the sidebar in round one. In round two, the tester reported recognizing a routine update by its sound and sometimes still looked over. The tester attempted more items in the second round and confirmed cues sooner by the recorded median. The tester had already heard the meeting script, and round order, map version and familiarity varied together. These observations therefore motivate measuring reorientation in a counterbalanced study with matched materials. They also expose a design concern that the speed and completion counts alone cannot answer: whether the participant verified the content before copying it.
+
+\subsection{A copied draft reversed the printing condition}
+\label{sec:printing}
+All ten replies copied across the two rounds matched their suggested drafts. One copy in the second round instructed that the English booklet go to print before sign-off. The original speech required the proofreader to sign first. According to the debrief, the tester left the source panel closed and wanted to return to the map. The copy reproduced the draft accurately. The draft reversed the condition for printing.
+
+Chandler and Sweller's split-attention experiments showed that separating mutually dependent information creates extra work to bring it together \cite{chandler}. Here, the draft proposes what to tell the printer and the cited speech establishes when printing can start. When the source was collapsed, checking the reply required opening the source and keeping the draft's proposed sequence in mind while finding the condition. We now show the relevant condition directly below the editable draft so the two sequences can be compared before copying (Figure~\ref{fig:quote}). We replayed the saved case and edited \emph{before} to \emph{after}. The planned comparison keeps the flawed draft fixed and measures whether users identify the condition, correct the reply, and return to the map task.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.94\columnwidth]{printing.png}
+\caption{Reconstruction in the revised editor. The draft says \emph{before} while the original condition below it requires the proofreader's signature first.}
+\Description{The editor shows the suggested reply above the cited condition, enabling comparison while editing.}
+\label{fig:quote}
+\end{figure}
+
+\subsection{Engineering checks}
+The software evaluation passed 132 Node tests and five Edge test suites. Browser checks covered the full reply flow, session controls, automatic analysis, notification behavior, and workspace recovery. For example, the reply test checked that an edited draft reaches the clipboard, and the recovery tests checked that reopening a saved meeting preserves the transcript and reply state. These checks establish that the revised actions and state transitions work under the test conditions.
+
+We tested the same fictional meeting three times with DeepSeek to check earlier-source retrieval and response language. The first run found and cited the earlier budget constraint, and its answer used the wrong language. We made the output language explicit in the prompt and made the examples consistent with the instructions. The subsequent English and Chinese runs both met the language, citation, and editable-draft criteria.
+
+\section{Discussion}
+The two questionnaires informed different design decisions. The early questionnaire identified decisions as a priority for interruption. The prototype questionnaire highlighted possible confusion about input and reply status, which the team investigated by inspecting and replaying the interaction. The spreadsheet trial showed how window switching made the assistant difficult to follow while working. The map trial then showed a situation in which a participant copied a plausible draft before checking the condition. Together these findings explain why Meeting Cue combines selective alerts, nearby evidence, and visible reply states.
+
+Combining event summaries with the debrief helps explain the copying error. In the map trial, the event record shows that all ten replies copied successfully. The tester's debrief explains why a condition went unchecked: the tester was trying to resume the map and left the source closed. Read together, the records and the debrief support testing whether putting the condition at the point of editing improves reply validity while preserving timely return to the main task.
+
+The product is suited to situations where the participant needs to contribute occasionally and a decision can wait briefly for their input. Continuous discussion calls for sustained participation, and ordinary notes may suffice when someone only needs the outcome. A broader evaluation should measure whether the alert policy preserves correct, timely participation while people work on another task. It should also sample cases where a later speaker changes an earlier instruction and assess live capture and delivery in the deployed meeting environment.
+
+\section{Team Contributions}
+\textbf{Chi Kit Wong} led system development and integration, synthesized the research, and narrated the final demonstration.
+
+\textbf{Haodong Xu} contributed to questionnaire design, preparation, and collection, and recorded Bob's dialogue for the final demonstration.
+
+\textbf{Sida Zhang} contributed to system improvements through formative study, voiced Chris, and wrote the report.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}
